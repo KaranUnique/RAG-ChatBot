@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 sidebar">
+                <div class="sidebar-header">
+                    <h4><i class="fas fa-robot"></i> RAG Chatbot</h4>
+                </div>
+                
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <h5>Upload Documents</h5>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt fa-3x"></i>
+                        <p>Drag & drop files here or click to browse</p>
+                        <input type="file" id="fileInput" accept=".pdf,.txt,.docx" multiple style="display: none;">
+                        <button class="btn btn-primary btn-sm" onclick="document.getElementById('fileInput').click()">
+                            Choose Files
+                        </button>
+                    </div>
+                    <div class="file-types">
+                        <small>Supported: PDF, TXT, DOCX (Max: 16MB)</small>
+                    </div>
+                </div>
+                
+                <!-- Documents List -->
+                <div class="documents-section">
+                    <h5>Uploaded Documents</h5>
+                    <div id="documentsList" class="documents-list">
+                        <p class="text-muted">No documents uploaded yet</p>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="stats-section">
+                    <h5>Statistics</h5>
+                    <div id="statsInfo" class="stats-info">
+                        <div class="stat-item">
+                            <span>Total Documents:</span>
+                            <span id="totalDocs">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Actions -->
+                <div class="actions-section">
+                    <button class="btn btn-outline-danger btn-sm w-100" onclick="clearDocuments()">
+                        <i class="fas fa-trash"></i> Clear All Documents
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Main Chat Area -->
+            <div class="col-md-9 chat-area">
+                <div class="chat-header">
+                    <h5>Chat with your Documents</h5>
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="badge bg-success">Connected</span>
+                    </div>
+                </div>
+                
+                <!-- Chat Messages -->
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <div class="message ai-message">
+                            <div class="message-content">
+                                <h6>Welcome to RAG Chatbot!</h6>
+                                <p>Upload some documents and start asking questions about them. I'll provide answers based on the content of your uploaded files.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="chatInput" 
+                               placeholder="Ask a question about your documents..." 
+                               onkeypress="handleKeyPress(event)">
+                        <button class="btn btn-primary" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 mb-0">Processing...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

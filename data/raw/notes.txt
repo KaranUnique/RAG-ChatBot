@@ -1,0 +1,29 @@
+RAG Chatbot Project Notes
+
+Overview:
+This is a Retrieval-Augmented Generation (RAG) chatbot that can answer questions based on uploaded documents.
+
+Key Features:
+1. Document Upload: Supports PDF, TXT, and DOCX files
+2. Text Processing: Automatic text extraction and chunking
+3. Vector Storage: Uses ChromaDB for efficient similarity search
+4. LLM Integration: Works with Ollama for local AI responses
+5. Web Interface: Modern responsive UI with drag-and-drop
+
+Architecture:
+- Flask backend for API endpoints
+- LangChain for RAG pipeline components
+- Sentence Transformers for embeddings
+- Bootstrap for frontend styling
+
+Usage:
+1. Upload documents through the web interface
+2. Wait for processing to complete
+3. Ask questions about the uploaded content
+4. Get context-aware responses with source citations
+
+Technical Details:
+- Chunk size: 1000 characters with 200 character overlap
+- Embedding model: all-MiniLM-L6-v2
+- Vector store: ChromaDB with persistent storage
+- Maximum file size: 16MB per document
